@@ -8,11 +8,6 @@ docker debug kafka-producer-kafka-1-1
 ```shell
 kafka-topics --create --topic test --replication-factor 3 --bootstrap-server kafka-1:29092
 ```
-## With default batch size (16 Kb)
-```shell
-kafka-producer-perf-test --topic test --num-records 500000 --record-size 1024 --throughput -1 \
- --command-property bootstrap.servers=kafka-1:29092 --print-metrics
-```
 ## With batch size 1 Kb
 ```shell
 kafka-producer-perf-test --topic test --num-records 500000 --record-size 1024 --throughput -1 \
@@ -22,6 +17,12 @@ kafka-producer-perf-test --topic test --num-records 500000 --record-size 1024 --
 ```shell
 kafka-producer-perf-test --topic test --num-records 500000 --record-size 1024 --throughput -1 \
  --command-property batch.size=5120 bootstrap.servers=kafka-1:29092 --print-metrics
+```
+## With default batch size (16 Kb)
+```shell
+kafka-producer-perf-test --topic test --num-records 500000 --record-size 1024 --throughput -1 \
+ --command-property bootstrap.servers=kafka-1:29092 --print-metrics
+ 500000 records sent, 26279.827604 records/sec (25.66 MB/sec), 1110.03 ms avg latency, 3257.00 ms max latency, 892 ms 50th, 2330 ms 95th, 3006 ms 99th, 3227 ms 99.9th.
 ```
 ## With batch size 64 Kb (recommended by Amazon https://docs.aws.amazon.com/msk/latest/developerguide/bestpractices-kafka-client.html#bestpractices-kafka-client-performance)
 ```shell
